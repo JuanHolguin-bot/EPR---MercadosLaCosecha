@@ -1,0 +1,275 @@
+@startuml
+skinparam linetype ortho
+skinparam shadowing false
+hide circle
+
+title Modelo Entidad-Relación - Mercados La Cosecha (ERP)
+
+enum RolUsuario {
+  CAJERO
+  JEFE_SUCURSAL
+  JEFE_COMPRAS
+  GERENCIA
+}
+
+enum TipoMovimientoInventario {
+  ENTRADA_COMPRA
+  SALIDA_VENTA
+  MERMA
+  VENCIMIENTO
+  AJUSTE_CONTEO
+  TRASLADO_ENTRADA
+  TRASLADO_SALIDA
+}
+
+enum MetodoPago {
+  EFECTIVO
+  TARJETA
+  TRANSFERENCIA
+  QR
+}
+
+enum EstadoPago {
+  APROBADO
+  RECHAZADO
+  PENDIENTE
+}
+
+enum EstadoOrdenCompra {
+  BORRADOR
+  ENVIADA
+  RECIBIDA_PARCIAL
+  RECIBIDA_COMPLETA
+  RETRASADA
+  CANCELADA
+}
+
+enum EstadoTraslado {
+  SOLICITADO
+  AUTORIZADO
+  EN_TRANSITO
+  RECIBIDO
+  RECHAZADO
+}
+
+entity "Usuario" as usuario {
+  * id : BIGINT <<PK>>
+  --
+  * nombre : VARCHAR(120)
+  * nombre_usuario : VARCHAR(60)
+  * contrasena_hash : VARCHAR(255)
+  * rol : RolUsuario
+  sucursal_id : BIGINT <<FK>>
+}
+
+entity "Cliente" as cliente {
+  * id : BIGINT <<PK>>
+  --
+  * tipo_documento : VARCHAR(20)
+  * numero_documento : VARCHAR(30)
+  * nombre : VARCHAR(150)
+  telefono : VARCHAR(30)
+  email : VARCHAR(120)
+  fecha_primer_venta : DATE
+}
+
+entity "Sucursal" as sucursal {
+  * id : BIGINT <<PK>>
+  --
+  * nombre : VARCHAR(100)
+  * direccion : VARCHAR(200)
+}
+
+entity "Categoria" as categoria {
+  * id : BIGINT <<PK>>
+  --
+  * nombre : VARCHAR(100)
+  descripcion : TEXT
+}
+
+entity "Producto" as producto {
+  * id : BIGINT <<PK>>
+  --
+  * nombre : VARCHAR(150)
+  descripcion : TEXT
+  * categoria_id : BIGINT <<FK>>
+  * unidad_medida : VARCHAR(30)
+  * precio_venta : DECIMAL(12,2)
+  * perecedero : BOOLEAN
+}
+
+entity "InventarioSucursal" as inventario_sucursal {
+  * id : BIGINT <<PK>>
+  --
+  * sucursal_id : BIGINT <<FK>>
+  * producto_id : BIGINT <<FK>>
+  * stock_actual : DECIMAL(12,3)
+  * stock_minimo : DECIMAL(12,3)
+  * costo_promedio : DECIMAL(12,2)
+  * stock_maximo : DECIMAL(12,3)
+  fecha_ultima_venta : DATETIME
+}
+
+entity "MovimientoInventario" as movimiento_inventario {
+  * id : BIGINT <<PK>>
+  --
+  * inventario_sucursal_id : BIGINT <<FK>>
+  * usuario_id : BIGINT <<FK>>
+  * tipo_movimiento : TipoMovimientoInventario
+  * cantidad : DECIMAL(12,3)
+  * stock_anterior : DECIMAL(12,3)
+  * stock_nuevo : DECIMAL(12,3)
+  motivo : VARCHAR(255)
+  * fecha_hora : DATETIME
+}
+
+entity "SesionCaja" as sesion_caja {
+  * id : BIGINT <<PK>>
+  --
+  * sucursal_id : BIGINT <<FK>>
+  * usuario_cajero_id : BIGINT <<FK>>
+  * numero_caja : VARCHAR(20)
+  * fecha_apertura : DATETIME
+  fecha_cierre : DATETIME
+  * monto_inicial : DECIMAL(12,2)
+  * efectivo_sistema : DECIMAL(12,2)
+  efectivo_declarado : DECIMAL(12,2)
+  * digital_sistema : DECIMAL(12,2)
+}
+
+entity "Venta" as venta {
+  * id : BIGINT <<PK>>
+  --
+  * numero_factura : VARCHAR(40)
+  * sucursal_id : BIGINT <<FK>>
+  * sesion_caja_id : BIGINT <<FK>>
+  cliente_id : BIGINT <<FK>>
+  * usuario_cajero_id : BIGINT <<FK>>
+  * fecha_hora : DATETIME
+  * subtotal : DECIMAL(12,2)
+  * total_impuestos : DECIMAL(12,2)
+  * total : DECIMAL(12,2)
+}
+
+entity "DetalleVenta" as detalle_venta {
+  * id : BIGINT <<PK>>
+  --
+  * venta_id : BIGINT <<FK>>
+  * producto_id : BIGINT <<FK>>
+  * cantidad : DECIMAL(12,3)
+  * precio_unitario : DECIMAL(12,2)
+  * porcentaje_impuesto : DECIMAL(5,2)
+  * subtotal : DECIMAL(12,2)
+}
+
+entity "Pago" as pago {
+  * id : BIGINT <<PK>>
+  --
+  * venta_id : BIGINT <<FK>>
+  * metodo_pago : MetodoPago
+  * monto : DECIMAL(12,2)
+  referencia_pasarela : VARCHAR(100)
+  * estado : EstadoPago
+}
+
+entity "Proveedor" as proveedor {
+  * id : BIGINT <<PK>>
+  --
+  * nit : VARCHAR(30)
+  * razon_social : VARCHAR(150)
+  contacto_nombre : VARCHAR(120)
+  telefono : VARCHAR(30)
+  email : VARCHAR(120)
+}
+
+entity "ProductoProveedor" as producto_proveedor {
+  * id : BIGINT <<PK>>
+  --
+  * proveedor_id : BIGINT <<FK>>
+  * producto_id : BIGINT <<FK>>
+  * precio_compra : DECIMAL(12,2)
+  * tiempo_entrega_pactado_dias : INT
+}
+
+entity "OrdenCompra" as orden_compra {
+  * id : BIGINT <<PK>>
+  --
+  * codigo_orden : VARCHAR(40)
+  * proveedor_id : BIGINT <<FK>>
+  * sucursal_destino_id : BIGINT <<FK>>
+  * usuario_comprador_id : BIGINT <<FK>>
+  * fecha_emision : DATETIME
+  * fecha_entrega_estimada : DATE
+  fecha_entrega_real : DATETIME
+  * estado : EstadoOrdenCompra
+  observaciones_recepcion : TEXT
+}
+
+entity "DetalleOrdenCompra" as detalle_orden_compra {
+  * id : BIGINT <<PK>>
+  --
+  * orden_compra_id : BIGINT <<FK>>
+  * producto_id : BIGINT <<FK>>
+  * cantidad_solicitada : DECIMAL(12,3)
+  * cantidad_recibida : DECIMAL(12,3)
+  * costo_unitario : DECIMAL(12,2)
+}
+
+entity "TrasladoSucursal" as traslado_sucursal {
+  * id : BIGINT <<PK>>
+  --
+  * sucursal_origen_id : BIGINT <<FK>>
+  * sucursal_destino_id : BIGINT <<FK>>
+  * usuario_solicita_id : BIGINT <<FK>>
+  usuario_autoriza_id : BIGINT <<FK>>
+  * fecha_solicitud : DATETIME
+  fecha_recepcion : DATETIME
+  * estado : EstadoTraslado
+}
+
+entity "DetalleTraslado" as detalle_traslado {
+  * id : BIGINT <<PK>>
+  --
+  * traslado_id : BIGINT <<FK>>
+  * producto_id : BIGINT <<FK>>
+  * cantidad_solicitada : DECIMAL(12,3)
+  * cantidad_recibida : DECIMAL(12,3)
+}
+
+' Relaciones principales
+sucursal ||--o{ usuario : "asigna"
+sucursal ||--o{ inventario_sucursal : "almacena"
+sucursal ||--o{ sesion_caja : "opera"
+sucursal ||--o{ venta : "registra"
+sucursal ||--o{ orden_compra : "recibe destino"
+sucursal ||--o{ traslado_sucursal : "origen"
+sucursal ||--o{ traslado_sucursal : "destino"
+
+categoria ||--o{ producto : "clasifica"
+producto ||--o{ inventario_sucursal : "existencia en"
+producto ||--o{ detalle_venta : "incluido en"
+producto ||--o{ producto_proveedor : "suministrado por"
+producto ||--o{ detalle_orden_compra : "solicitado en"
+producto ||--o{ detalle_traslado : "trasladado en"
+
+inventario_sucursal ||--o{ movimiento_inventario : "registra"
+usuario ||--o{ movimiento_inventario : "ejecuta"
+
+usuario ||--o{ sesion_caja : "abre/cierra"
+sesion_caja ||--o{ venta : "procesa"
+usuario ||--o{ venta : "cobra"
+cliente |o--o{ venta : "realiza"
+
+venta ||--|{ detalle_venta : "contiene"
+venta ||--|{ pago : "liquida con"
+
+proveedor ||--o{ producto_proveedor : "ofrece"
+proveedor ||--o{ orden_compra : "atiende"
+usuario ||--o{ orden_compra : "emite"
+orden_compra ||--|{ detalle_orden_compra : "compone"
+
+usuario ||--o{ traslado_sucursal : "solicita"
+usuario |o--o{ traslado_sucursal : "autoriza"
+traslado_sucursal ||--|{ detalle_traslado : "compone"
+
+@enduml
