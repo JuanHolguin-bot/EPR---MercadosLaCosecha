@@ -65,6 +65,10 @@
   - Test de integración: `backend/src/test/java/com/lacosecha/erp/AuthAndUsuarioIntegrationTest.java`.
 - **Frontend React + Vite + TypeScript + Tailwind (`frontend/`):**
   - `AuthContext`, `ProtectedRoute`, `AppLayout` (menú adaptado por rol), `LoginPage`, `UsuariosPage` (CRUD adaptado a `GERENCIA` y `JEFE_SUCURSAL`) y vistas placeholder para Hitos 3–6.
+- **Infraestructura Supabase y Entorno Local:**
+  - Servidor MCP de Supabase conectado al proyecto `kqgfbfohsmhrapqsfrkm` (`https://kqgfbfohsmhrapqsfrkm.supabase.co`).
+  - Migraciones `V1__init_schema.sql` (`v1_init_schema`) y `V2__seed_sucursales.sql` (`v2_seed_sucursales`) aplicadas en el schema `public` (17 tablas creadas y 4 sucursales sembradas).
+  - Archivo `.env` local creado y completado en la raíz con las credenciales del proyecto (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET`, `SUPABASE_DB_URL`, `SUPABASE_DB_PASSWORD`), protegido con `.gitignore`.
 
 ---
 

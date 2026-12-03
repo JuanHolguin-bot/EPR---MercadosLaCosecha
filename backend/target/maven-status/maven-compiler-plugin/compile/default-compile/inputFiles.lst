@@ -1,62 +1,77 @@
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\config\AdminSeedConfig.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\config\AppProperties.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\controller\AuthController.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\controller\SucursalController.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\controller\UsuarioController.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\ActualizarUsuarioRequest.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\CrearUsuarioRequest.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\LoginRequest.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\LoginResponse.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\SucursalResponse.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\UsuarioResponse.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\ErpApplication.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\exception\BusinessException.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\exception\GlobalExceptionHandler.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\exception\ResourceNotFoundException.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\Categoria.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\Cliente.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\DetalleOrdenCompra.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\DetalleTraslado.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\DetalleVenta.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\InventarioSucursal.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\MovimientoInventario.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\OrdenCompra.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\Pago.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\Producto.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\ProductoProveedor.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\Proveedor.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\SesionCaja.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\Sucursal.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\TrasladoSucursal.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\Usuario.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\Venta.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\enums\EstadoOrdenCompra.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\enums\EstadoPago.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\enums\EstadoTraslado.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\enums\MetodoPago.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\enums\RolUsuario.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\enums\TipoMovimientoInventario.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\CategoriaRepository.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\ClienteRepository.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\DetalleOrdenCompraRepository.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\DetalleTrasladoRepository.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\DetalleVentaRepository.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\InventarioSucursalRepository.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\MovimientoInventarioRepository.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\OrdenCompraRepository.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\PagoRepository.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\ProductoProveedorRepository.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\ProductoRepository.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\ProveedorRepository.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\SesionCajaRepository.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\SucursalRepository.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\TrasladoSucursalRepository.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\UsuarioRepository.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\VentaRepository.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\security\CustomUserDetails.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\security\JwtAuthenticationFilter.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\security\JwtService.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\security\SecurityConfig.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\security\SupabaseAuthClient.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\service\AuthService.java
-C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\service\UsuarioService.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\config\AdminSeedConfig.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\config\AppProperties.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\controller\AuthController.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\controller\SucursalController.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\controller\UsuarioController.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\ActualizarUsuarioRequest.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\CrearUsuarioRequest.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\inventario\AjusteInventarioRequest.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\inventario\AlertaInventarioResponse.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\inventario\CategoriaRequest.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\inventario\CategoriaResponse.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\inventario\CrearTrasladoRequest.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\inventario\InventarioSucursalRequest.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\inventario\InventarioSucursalResponse.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\inventario\MovimientoInventarioResponse.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\inventario\ProductoRequest.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\inventario\ProductoResponse.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\inventario\RecibirTrasladoRequest.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\inventario\TrasladoResponse.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\LoginRequest.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\LoginResponse.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\SucursalResponse.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\UsuarioResponse.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\ErpApplication.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\exception\BusinessException.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\exception\GlobalExceptionHandler.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\exception\ResourceNotFoundException.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\Categoria.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\Cliente.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\DetalleOrdenCompra.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\DetalleTraslado.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\DetalleVenta.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\InventarioSucursal.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\MovimientoInventario.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\OrdenCompra.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\Pago.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\Producto.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\ProductoProveedor.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\Proveedor.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\SesionCaja.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\Sucursal.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\TrasladoSucursal.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\Usuario.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\entity\Venta.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\enums\EstadoOrdenCompra.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\enums\EstadoPago.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\enums\EstadoTraslado.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\enums\MetodoPago.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\enums\RolUsuario.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\enums\TipoMovimientoInventario.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\CategoriaRepository.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\ClienteRepository.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\DetalleOrdenCompraRepository.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\DetalleTrasladoRepository.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\DetalleVentaRepository.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\InventarioSucursalRepository.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\MovimientoInventarioRepository.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\OrdenCompraRepository.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\PagoRepository.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\ProductoProveedorRepository.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\ProductoRepository.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\ProveedorRepository.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\SesionCajaRepository.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\SucursalRepository.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\TrasladoSucursalRepository.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\UsuarioRepository.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\VentaRepository.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\security\CustomUserDetails.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\security\JwtAuthenticationFilter.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\security\JwtService.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\security\SecurityConfig.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\security\SupabaseAuthClient.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\service\AuthService.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\service\CatalogoService.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\service\InventarioService.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\service\TrasladoService.java
+C:\TODO LO NUEVO PC\Antigravity\Final_fsi\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\service\UsuarioService.java
