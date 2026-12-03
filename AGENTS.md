@@ -30,10 +30,10 @@
 
 ## 2. Estado Actual
 
-- **Hito actual:** **Hito 2 completado** (Usuarios, Supabase Auth, RBAC y Base Frontend React + Vite + TypeScript).
-- **Siguiente hito:** **Hito 3** (Productos, Inventario por Sucursal y Traslados — RF-2.1 a RF-2.5).
+- **Hito actual:** **Hito 3 completado** (Productos, Inventario por Sucursal, Ajustes Inmutables, Alertas y Traslados — RF-2.1 a RF-2.5).
+- **Siguiente hito:** **Hito 4** (Proveedores y Abastecimiento — RF-4.1 a RF-4.5).
 - **Estado de pruebas:**
-  - Backend: `mvn test` pasa (`SchemaValidationTest` + `AuthAndUsuarioIntegrationTest` — 3 tests, 0 fallos).
+  - Backend: `mvn test` pasa (`SchemaValidationTest` + `AuthAndUsuarioIntegrationTest` + `InventarioYTrasladosIntegrationTest` — 6 tests, 0 fallos).
   - Frontend: `npm run build` (`tsc -b && vite build`) compila sin errores.
 
 ---
@@ -70,12 +70,26 @@
   - Migraciones `V1__init_schema.sql` (`v1_init_schema`) y `V2__seed_sucursales.sql` (`v2_seed_sucursales`) aplicadas en el schema `public` (17 tablas creadas y 4 sucursales sembradas).
   - Archivo `.env` local creado y completado en la raíz con las credenciales del proyecto (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET`, `SUPABASE_DB_URL`, `SUPABASE_DB_PASSWORD`), protegido con `.gitignore`.
 
+### Hito 3 — Productos, Inventario por Sucursal y Traslados (Completado)
+- **Catálogo Maestro (`backend/`):**
+  - `CategoriaController` (`/api/categorias`), `ProductoController` (`/api/productos`), `CatalogoService`, DTOs `CategoriaRequest/Response` y `ProductoRequest/Response` (CRUD para `JEFE_COMPRAS`, lectura para roles operativos).
+- **Inventario, Ajustes Inmutables y Alertas (`backend/`):**
+  - `InventarioController` (`/api/inventario`, `/parametros`, `/ajustes`, `/movimientos`, `/alertas`), `InventarioService`, DTOs `InventarioSucursalRequest/Response`, `AjusteInventarioRequest`, `MovimientoInventarioResponse`, `AlertaInventarioResponse`.
+  - Ajustes físicos inmutables (`MERMA`, `VENCIMIENTO`, `AJUSTE_CONTEO`) restringidos a `JEFE_SUCURSAL` sobre su sede; alertas de `STOCK_MINIMO`, `SOBRESTOCK` y `BAJA_ROTACION`.
+- **Traslados entre Sucursales (`backend/`):**
+  - `TrasladoController` (`/api/traslados`, `/autorizar`, `/rechazar`, `/despachar`, `/recibir`), `TrasladoService`, DTOs `CrearTrasladoRequest`, `RecibirTrasladoRequest`, `TrasladoResponse`.
+  - Flujo `SOLICITADO` → `AUTORIZADO`/`RECHAZADO` → `EN_TRANSITO` (`TRASLADO_SALIDA`) → `RECIBIDO` (`TRASLADO_ENTRADA`).
+- **Pruebas de integración:**
+  - `backend/src/test/java/com/lacosecha/erp/InventarioYTrasladosIntegrationTest.java`.
+- **Frontend (`frontend/`):**
+  - `types/inventario.ts`, `services/inventarioApi.ts`, `pages/InventarioPage.tsx` y componentes `StockTab`, `AlertasTab`, `CatalogoTab`, `TrasladosTab` integrados en `App.tsx` y `AppLayout.tsx` (incluyendo acceso de lectura a `GERENCIA`).
+
 ---
 
 ## 4. Qué falta (Roadmap Pendiente)
 
 - [x] **Hito 2 — Usuarios, Supabase Auth, RBAC y Base Frontend (RF-1.1 a RF-1.4)**
-- [ ] **Hito 3 — Productos, Inventario por Sucursal y Traslados (RF-2.1 a RF-2.5):**
+- [x] **Hito 3 — Productos, Inventario por Sucursal y Traslados (RF-2.1 a RF-2.5):**
   - Catálogo maestro (`Categoria`, `Producto`) para `JEFE_COMPRAS`.
   - Gestión de `InventarioSucursal` y ajustes inmutables en `MovimientoInventario` (`MERMA`, `VENCIMIENTO`, `AJUSTE_CONTEO`).
   - Flujo de `TrasladoSucursal` (`SOLICITADO` → `AUTORIZADO`/`RECHAZADO` → `EN_TRANSITO` → `RECIBIDO`).
