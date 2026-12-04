@@ -18,6 +18,10 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+    # El esquema inicial se aplicó antes de incorporar Flyway; si ya existe
+    # sin historial, se marca como baseline v2 para no re-ejecutar V1/V2.
+    baseline-on-migrate: true
+    baseline-version: 2
 
 server:
   port: ${PORT:8080}

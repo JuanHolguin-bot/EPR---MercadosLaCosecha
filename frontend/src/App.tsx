@@ -4,6 +4,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { LoginPage } from './pages/LoginPage';
 import { InventarioPage } from './pages/InventarioPage';
+import { AbastecimientoPage } from './pages/AbastecimientoPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 import { UsuariosPage } from './pages/UsuariosPage';
 
@@ -51,11 +52,8 @@ export default function App() {
                 <Route path="/inventario" element={<InventarioPage />} />
               </Route>
 
-              <Route element={<ProtectedRoute allowedRoles={['JEFE_COMPRAS', 'JEFE_SUCURSAL']} />}>
-                <Route
-                  path="/abastecimiento"
-                  element={<PlaceholderPage title="Proveedores y Órdenes de Compra" milestone="Hito 4" />}
-                />
+              <Route element={<ProtectedRoute allowedRoles={['JEFE_COMPRAS', 'JEFE_SUCURSAL', 'GERENCIA']} />}>
+                <Route path="/abastecimiento" element={<AbastecimientoPage />} />
               </Route>
 
               <Route element={<ProtectedRoute allowedRoles={['GERENCIA', 'JEFE_SUCURSAL']} />}>

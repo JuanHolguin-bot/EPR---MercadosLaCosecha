@@ -1,6 +1,7 @@
 # Variables de entorno locales (secretos y credenciales)
 .env
 .env.*
+.env.bak
 !.env.example
 
 # Build y dependencias
