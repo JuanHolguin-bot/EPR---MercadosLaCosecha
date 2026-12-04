@@ -3,6 +3,7 @@ import { AppLayout } from './components/AppLayout';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { LoginPage } from './pages/LoginPage';
+import { InventarioPage } from './pages/InventarioPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 import { UsuariosPage } from './pages/UsuariosPage';
 
@@ -46,11 +47,8 @@ export default function App() {
                 />
               </Route>
 
-              <Route element={<ProtectedRoute allowedRoles={['JEFE_SUCURSAL', 'JEFE_COMPRAS']} />}>
-                <Route
-                  path="/inventario"
-                  element={<PlaceholderPage title="Productos, Inventario y Traslados" milestone="Hito 3" />}
-                />
+              <Route element={<ProtectedRoute allowedRoles={['JEFE_SUCURSAL', 'JEFE_COMPRAS', 'GERENCIA']} />}>
+                <Route path="/inventario" element={<InventarioPage />} />
               </Route>
 
               <Route element={<ProtectedRoute allowedRoles={['JEFE_COMPRAS', 'JEFE_SUCURSAL']} />}>
