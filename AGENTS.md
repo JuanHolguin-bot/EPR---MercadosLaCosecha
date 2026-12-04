@@ -25,15 +25,18 @@
 ### Notas del Entorno de Desarrollo
 - `java` (OpenJDK 21) y `node` (v24.20.0) están disponibles.
 - Para ejecutar pruebas Maven (`mvn test` en `backend/`), el binario global `mvn` requiere ejecutarse fuera del sandbox si se bloquea por ruta externa.
+- **Backend local:** Spring Boot no lee `.env` automáticamente. Usar `scripts/start-backend.ps1` (carga `.env` y ejecuta `mvn spring-boot:run`); el frontend se levanta con `scripts/start-frontend.ps1`. El host directo `db.<ref>.supabase.co` es solo IPv6 y no conecta desde esta red; el `.env` usa el pooler `aws-0-us-west-2.pooler.supabase.com` con usuario `postgres.<ref>`.
+- **Flyway:** `application.yml` tiene `baseline-on-migrate: true` con `baseline-version: 2` porque el esquema inicial de Supabase se creó antes de incorporar Flyway (17 tablas + 4 sucursales sin historial). En bases vacías las migraciones V1/V2 se aplican normal.
+- **Usuarios de prueba:** `scripts/crear-usuarios-prueba.ps1` crea vía API un usuario por rol (`gerencia`, `jefe_compras`, `jefe_sucursal`, `cajero`) con contraseña `password123` usando `admin` / `admin123`.
 
 ---
 
 ## 2. Estado Actual
 
-- **Hito actual:** **Hito 3 completado** (Productos, Inventario por Sucursal, Ajustes Inmutables, Alertas y Traslados — RF-2.1 a RF-2.5).
-- **Siguiente hito:** **Hito 4** (Proveedores y Abastecimiento — RF-4.1 a RF-4.5).
+- **Hito actual:** **Hito 4 completado** (Proveedores y Abastecimiento — RF-4.1 a RF-4.5).
+- **Siguiente hito:** **Hito 5** (Ventas y POS — RF-3.1 a RF-3.4).
 - **Estado de pruebas:**
-  - Backend: `mvn test` pasa (`SchemaValidationTest` + `AuthAndUsuarioIntegrationTest` + `InventarioYTrasladosIntegrationTest` — 6 tests, 0 fallos).
+  - Backend: `mvn test` pasa (`SchemaValidationTest` + `AuthAndUsuarioIntegrationTest` + `InventarioYTrasladosIntegrationTest` + `OrdenCompraCalculosTest` + `AbastecimientoIntegrationTest` — 15 tests, 0 fallos).
   - Frontend: `npm run build` (`tsc -b && vite build`) compila sin errores.
 
 ---
@@ -84,6 +87,21 @@
 - **Frontend (`frontend/`):**
   - `types/inventario.ts`, `services/inventarioApi.ts`, `pages/InventarioPage.tsx` y componentes `StockTab`, `AlertasTab`, `CatalogoTab`, `TrasladosTab` integrados en `App.tsx` y `AppLayout.tsx` (incluyendo acceso de lectura a `GERENCIA`).
 
+### Hito 4 — Proveedores y Abastecimiento (Completado)
+- **Proveedores y productos por proveedor (`backend/`):**
+  - `ProveedorController` (`/api/proveedores`, `/{id}/productos`), `ProveedorService`, DTOs `ProveedorRequest/Response`, `ProductoProveedorRequest/Response`.
+  - CRUD de `Proveedor` con NIT único y bloqueo de eliminación si tiene órdenes; asociación/edición/desasociación de `ProductoProveedor` con precio de compra y tiempo de entrega pactado.
+- **Órdenes de compra y recepción (`backend/`):**
+  - `OrdenCompraController` (`/api/ordenes-compra`, `/enviar`, `/cancelar`, `/recibir`), `OrdenCompraService`, `OrdenCompraCalculos` (funciones puras), DTOs `CrearOrdenCompraRequest`, `RecibirOrdenCompraRequest`, `OrdenCompraResponse`, `OrdenCompraResumenResponse`.
+  - Flujo `BORRADOR` → `ENVIADA` → `RECIBIDA_PARCIAL`/`RECIBIDA_COMPLETA`; `RETRASADA` automática al listar/recibir órdenes `ENVIADA` vencidas; `CANCELADA` desde `BORRADOR`/`ENVIADA`/`RETRASADA`.
+  - Código de orden `OC-%06d`; solo productos asociados al proveedor; recepciones parciales acumulativas con `cantidadEntrega` (delta) y `DetalleOrdenCompra.cantidadRecibida` (acumulado).
+  - Recepción actualiza `InventarioSucursal`, registra `MovimientoInventario` tipo `ENTRADA_COMPRA` y recalcula `costo_promedio` ponderado (escala 2, `HALF_UP`).
+  - RBAC: `JEFE_COMPRAS` gestiona, `JEFE_SUCURSAL` recibe solo en su sede, `GERENCIA` lectura global.
+- **Pruebas:**
+  - `backend/src/test/java/com/lacosecha/erp/OrdenCompraCalculosTest.java` (unitarias) y `AbastecimientoIntegrationTest.java` (integración, 4 tests).
+- **Frontend (`frontend/`):**
+  - `types/abastecimiento.ts`, `services/abastecimientoApi.ts`, `pages/AbastecimientoPage.tsx` y componentes `ProveedoresTab`, `ProductosProveedorModal`, `OrdenesCompraTab`, `OrdenCompraModal`, `RecibirOrdenModal`; ruta `/abastecimiento` habilitada para `JEFE_COMPRAS`, `JEFE_SUCURSAL` y `GERENCIA`.
+
 ---
 
 ## 4. Qué falta (Roadmap Pendiente)
@@ -94,7 +112,7 @@
   - Gestión de `InventarioSucursal` y ajustes inmutables en `MovimientoInventario` (`MERMA`, `VENCIMIENTO`, `AJUSTE_CONTEO`).
   - Flujo de `TrasladoSucursal` (`SOLICITADO` → `AUTORIZADO`/`RECHAZADO` → `EN_TRANSITO` → `RECIBIDO`).
   - Alertas de stock mínimo, sobrestock y baja rotación.
-- [ ] **Hito 4 — Proveedores y Abastecimiento (RF-4.1 a RF-4.5):**
+- [x] **Hito 4 — Proveedores y Abastecimiento (RF-4.1 a RF-4.5):**
   - CRUD de `Proveedor` y `ProductoProveedor`.
   - Ciclo de `OrdenCompra` (`BORRADOR`, `ENVIADA`, `RECIBIDA_PARCIAL`, `RECIBIDA_COMPLETA`, `RETRASADA`, `CANCELADA`).
   - Recepción en sucursal con actualización de stock, `ENTRADA_COMPRA` y recálculo de `costo_promedio` ponderado.

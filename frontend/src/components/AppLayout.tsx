@@ -22,7 +22,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/dashboard', label: 'Dashboard KPIs', roles: ['GERENCIA', 'JEFE_COMPRAS'], icon: BarChart3 },
   { to: '/pos', label: 'Punto de Venta (POS)', roles: ['CAJERO'], icon: ShoppingCart },
   { to: '/inventario', label: 'Inventario y Traslados', roles: ['JEFE_SUCURSAL', 'JEFE_COMPRAS', 'GERENCIA'], icon: Boxes },
-  { to: '/abastecimiento', label: 'Proveedores y Compras', roles: ['JEFE_COMPRAS', 'JEFE_SUCURSAL'], icon: Truck },
+  { to: '/abastecimiento', label: 'Proveedores y Compras', roles: ['JEFE_COMPRAS', 'JEFE_SUCURSAL', 'GERENCIA'], icon: Truck },
   { to: '/usuarios', label: 'Usuarios', roles: ['GERENCIA', 'JEFE_SUCURSAL'], icon: Users },
 ];
 
