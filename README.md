@@ -2,6 +2,22 @@
 
 ERP para gestionar inventario, abastecimiento, ventas/POS y analítica de cuatro sucursales. El backend usa Spring Boot y PostgreSQL; el frontend usa React, Vite y TypeScript.
 
+## Usuarios de prueba
+
+Con el backend iniciado y conectado a una **base de desarrollo**, abre otra terminal en la raíz y ejecuta:
+
+(`admin` / `admin123`)
+(`gerencia` / `gerencia123`)
+(`cajero` / `cajero123`)
+Además, desde el rol de gerencia se pueden crear más usuarios
+
+```powershell
+.\scripts\crear-usuarios-prueba.ps1
+```
+
+El script inicia sesión como administrador (`admin` / `admin123`) y crea estos usuarios. En una base vacía, el backend crea ese administrador automáticamente; si ya existe un administrador con otras credenciales, pásalas con `-AdminUser` y `-AdminPassword`.
+
+
 ## Requisitos
 
 - Java 21
@@ -36,16 +52,6 @@ Abre dos terminales desde la raíz del repositorio:
 ```
 
 El backend queda en `http://localhost:8080` y el frontend en `http://localhost:5173`. Flyway aplica las migraciones al iniciar el backend.
-
-## Usuarios de prueba
-
-Con el backend iniciado y conectado a una **base de desarrollo**, abre otra terminal en la raíz y ejecuta:
-
-```powershell
-.\scripts\crear-usuarios-prueba.ps1
-```
-
-El script inicia sesión como administrador (`admin` / `admin123`) y crea estos usuarios. En una base vacía, el backend crea ese administrador automáticamente; si ya existe un administrador con otras credenciales, pásalas con `-AdminUser` y `-AdminPassword`.
 
 | Usuario | Contraseña | Rol | Sucursal |
 |---|---|---|---|
