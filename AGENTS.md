@@ -11,14 +11,15 @@
 **Propósito:** Sistema ERP para una cadena regional de 4 supermercados (**Sucursal Centro**, **Sucursal Laureles**, **Sucursal Belén** y **Sucursal Envigado**) orientado a resolver quiebres de stock, exceso de inventario/baja rotación, retrasos de abastecimiento, operación POS y analítica gerencial.
 
 ### Documentos de Referencia
+- **Inicio rápido y usuarios de demostración:** [README.md](README.md)
 - **Especificación funcional, actores, KPIs y requisitos:** [Mercados La Cosecha.md](Mercados%20La%20Cosecha.md)
 - **Fuente de verdad del modelo de datos:** [Entidad_Relacion.puml](Entidad_Relacion.puml)
 
 ### Stack y Decisiones Confirmadas
 - **Backend:** Spring Boot 3.4.2 + Java 21 (Maven) en `backend/`
 - **Base de Datos:** Supabase (PostgreSQL) con Flyway y `spring.jpa.hibernate.ddl-auto: validate`
-- **Autenticación:** Supabase Auth (a integrar en Hito 2 manteniendo la entidad `Usuario` del `.puml`)
-- **Frontend:** React + Vite + TypeScript + Apache ECharts (en `frontend/`, por inicializar en Hito 2)
+- **Autenticación:** Supabase Auth con fallback JWT local para desarrollo/pruebas, manteniendo la entidad `Usuario` del `.puml`.
+- **Frontend:** React + Vite + TypeScript + Apache ECharts implementado en `frontend/`.
 - **Chatbot empresarial:** n8n con webhook existente, integrado desde React a través de un proxy autenticado Spring Boot. URL configurada localmente por `APP_N8N_WEBHOOK_URL`; no guardar el endpoint de producción en el código.
 - **Regla de modelado:** [Entidad_Relacion.puml](Entidad_Relacion.puml) es la fuente de verdad estricta para nombres de tablas, columnas, enums y relaciones (ej. `Venta.sesion_caja_id`, `cliente_id`, `usuario_cajero_id`, `TrasladoSucursal`).
 
@@ -27,7 +28,7 @@
 - Para ejecutar pruebas Maven (`mvn test` en `backend/`), el binario global `mvn` requiere ejecutarse fuera del sandbox si se bloquea por ruta externa.
 - **Backend local:** Spring Boot no lee `.env` automáticamente. Usar `scripts/start-backend.ps1` (carga `.env` y ejecuta `mvn spring-boot:run`); el frontend se levanta con `scripts/start-frontend.ps1`. El host directo `db.<ref>.supabase.co` es solo IPv6 y no conecta desde esta red; el `.env` usa el pooler `aws-0-us-west-2.pooler.supabase.com` con usuario `postgres.<ref>`.
 - **Flyway:** `application.yml` tiene `baseline-on-migrate: true` con `baseline-version: 2` porque el esquema inicial de Supabase se creó antes de incorporar Flyway (17 tablas + 4 sucursales sin historial). En bases vacías las migraciones V1/V2 se aplican normal.
-- **Usuarios de prueba:** `scripts/crear-usuarios-prueba.ps1` crea vía API un usuario por rol (`gerencia`, `jefe_compras`, `jefe_sucursal`, `cajero`) con contraseña `password123` usando `admin` / `admin123`.
+- **Usuarios de prueba:** `scripts/crear-usuarios-prueba.ps1` crea vía API los usuarios `gerencia`, `jefe_compras`, `jefe_sucursal` y `cajero` (contraseña `password123`) usando `admin` / `admin123`; el administrador inicial solo se crea cuando la tabla de usuarios está vacía. Son credenciales locales/de demostración, no de producción. [README.md](README.md) documenta el procedimiento.
 - **Seed de demostración:** `scripts/seed-demo.ps1` carga `.env` y ejecuta el seed (`APP_SEED_DEMO_ENABLED=true`) con ~14.000 ventas en 365 días; requiere usuarios demo ya creados y aborta si hay ventas salvo que se use `-Reset` (pide confirmación `RESET`). No crea usuarios ni sucursales.
 - **Chatbot n8n:** `scripts/start-backend.ps1` también carga `APP_N8N_WEBHOOK_URL` desde `.env`. No se guarda historial del chat en la base de datos ni en el navegador; configurar el webhook solo en el entorno local/de despliegue.
 
@@ -36,7 +37,7 @@
 ## 2. Estado Actual
 
 - **Hito actual:** **Hito 7 en implementación** (Chatbot empresarial — RF-6.1 a RF-6.5).
-- **Estado del Hito 7:** cliente React, proxy Spring y herramientas ERP de solo lectura protegidas con token firmado implementados; pendientes el cableado/ajuste del workflow n8n, la validación con el webhook real y el despliegue de una URL pública del backend.
+- **Estado del Hito 7:** cliente React, proxy Spring y herramientas ERP de solo lectura protegidas con token firmado implementados. Backend y frontend están desplegados en Railway; el backend está conectado a Supabase, el CORS permite el origen del frontend y las variables n8n ya están configuradas. Falta ajustar/activar el workflow y validar el flujo con n8n real.
 - **Estado de pruebas:**
   - Backend: `mvn clean test` pasa (49 tests, 0 fallos), incluidas 8 pruebas de chatbot; el webhook externo se simula y no se invoca desde pruebas.
   - Frontend: `npm run build` (`tsc -b && vite build`) compila sin errores con el widget de chat.
@@ -154,10 +155,13 @@
 - **Frontend (`frontend/`):**
   - Widget conversacional visible solo a los roles permitidos; usa el token ERP y mantiene mensajes únicamente en memoria mientras la página está abierta.
   - Se puede iniciar una conversación nueva para cambiar la clave de memoria del agente.
+  - `apiRequest` utiliza `VITE_API_BASE_URL` cuando está configurada; en local mantiene las rutas relativas que pasan por el proxy de Vite.
 - **Límites y pendientes:**
   - El chat está diseñado para consultas y no añade acciones de escritura al ERP.
-  - El export n8n compartido usa `webhookUrl` como clave de memoria en vez de `body.sessionId` y el agente no tiene conectadas herramientas; aún falta agregar el workflow depurado sin credenciales al proyecto, corregir la memoria y conectar las consultas de solo lectura para cumplir RF-6.5.
-  - La validación end-to-end con n8n queda pendiente hasta desplegar el backend y configurar su URL pública en `APP_PUBLIC_BASE_URL`.
+  - El export n8n más reciente muestra el AI Agent conectado a las cuatro herramientas HTTP, pero los nodos no configuran la cabecera `Authorization`. El Webhook tampoco declara `responseMode: responseNode`, por lo que responde el acuse `Workflow was started`; además, `sessionKey` y `responseBody` usan `=={{` en vez de `={{`. Falta corregir estos campos y validar las consultas de solo lectura de extremo a extremo.
+  - El export compartido incluía el path/ID del Webhook; debe rotarse en n8n y actualizarse `APP_N8N_WEBHOOK_URL` en Railway antes de continuar las pruebas.
+  - Railway tiene los servicios `backend` (`https://backend-production-15d44cc8.up.railway.app`) y `frontend` (`https://frontend-production-54a3dc43.up.railway.app`) en el proyecto `backend`. La aplicación inicia, Flyway confirma que el esquema Supabase está actualizado en v3, `APP_PUBLIC_BASE_URL` está configurada y `CORS_ALLOWED_ORIGINS` permite el dominio del frontend.
+  - `APP_N8N_WEBHOOK_URL` y `APP_N8N_TOOL_SIGNING_SECRET` están presentes en Railway; el secreto se generó localmente y no se copió desde `.env`. Aún falta rotar y actualizar la URL del Webhook, configurar sus respuestas y la memoria, añadir `Authorization` a las cuatro herramientas conectadas, activar el workflow y validar el flujo end-to-end.
 
 ---
 
