@@ -4,11 +4,17 @@ import { useAuth } from '../../context/AuthContext';
 import { inventarioApi } from '../../services/inventarioApi';
 import type { Sucursal } from '../../types/auth';
 import type { AlertaInventario, Categoria } from '../../types/inventario';
+import { TableSearch } from '../common/TableSearch';
+import { TableScroll } from '../common/TableScroll';
+import { useTableSearch } from '../../hooks/useTableSearch';
 
 interface Props {
   sucursales: Sucursal[];
   categorias: Categoria[];
 }
+
+const textoAlerta = (a: AlertaInventario) =>
+  `${a.tipoAlerta} ${a.sucursalNombre} ${a.productoNombre} ${a.categoriaNombre}`;
 
 export function AlertasTab({ sucursales, categorias }: Props) {
   const { usuario } = useAuth();
@@ -22,6 +28,7 @@ export function AlertasTab({ sucursales, categorias }: Props) {
   const [alertas, setAlertas] = useState<AlertaInventario[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const busqueda = useTableSearch(alertas, textoAlerta);
 
   useEffect(() => {
     const cargar = async () => {
@@ -106,31 +113,39 @@ export function AlertasTab({ sucursales, categorias }: Props) {
             <option value={90}>90 días</option>
           </select>
         </div>
+        <TableSearch
+          value={busqueda.query}
+          onChange={busqueda.setQuery}
+          placeholder="Tipo, sucursal, producto o categoría"
+          filtered={busqueda.filtered.length}
+          total={busqueda.total}
+          loading={loading}
+          className="ml-auto"
+        />
       </div>
 
       {error && <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</div>}
 
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-slate-200 text-sm">
-            <thead className="bg-slate-50 text-left text-xs font-semibold uppercase text-slate-600">
-              <tr>
-                <th className="px-4 py-3">Tipo</th>
-                <th className="px-4 py-3">Sucursal</th>
-                <th className="px-4 py-3">Producto</th>
-                <th className="px-4 py-3 text-right">Stock</th>
-                <th className="px-4 py-3 text-right">Mín / Máx</th>
-                <th className="px-4 py-3 text-right">Valor Inmovilizado</th>
-                <th className="px-4 py-3 text-right">Días sin Venta</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {loading ? (
-                <tr><td colSpan={7} className="px-4 py-8 text-center text-slate-500">Analizando alertas...</td></tr>
-              ) : alertas.length === 0 ? (
-                <tr><td colSpan={7} className="px-4 py-8 text-center text-slate-500">No hay alertas activas con los filtros actuales.</td></tr>
-              ) : (
-                alertas.map((a, idx) => (
+      <TableScroll>
+        <table className="min-w-full divide-y divide-slate-200 text-sm">
+          <thead className="bg-slate-50 text-left text-xs font-semibold uppercase text-slate-600">
+            <tr>
+              <th className="px-4 py-3">Tipo</th>
+              <th className="px-4 py-3">Sucursal</th>
+              <th className="px-4 py-3">Producto</th>
+              <th className="px-4 py-3 text-right">Stock</th>
+              <th className="px-4 py-3 text-right">Mín / Máx</th>
+              <th className="px-4 py-3 text-right">Valor Inmovilizado</th>
+              <th className="px-4 py-3 text-right">Días sin Venta</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {loading ? (
+              <tr><td colSpan={7} className="px-4 py-8 text-center text-slate-500">Analizando alertas...</td></tr>
+            ) : busqueda.filtered.length === 0 ? (
+              <tr><td colSpan={7} className="px-4 py-8 text-center text-slate-500">No hay alertas activas con los filtros actuales.</td></tr>
+            ) : (
+              busqueda.filtered.map((a, idx) => (
                   <tr key={`${a.inventarioSucursalId}-${a.tipoAlerta}-${idx}`} className="hover:bg-slate-50">
                     <td className="px-4 py-3">{badgeAlerta(a.tipoAlerta)}</td>
                     <td className="px-4 py-3 font-medium text-slate-800">{a.sucursalNombre}</td>
@@ -145,10 +160,9 @@ export function AlertasTab({ sucursales, categorias }: Props) {
                   </tr>
                 ))
               )}
-            </tbody>
-          </table>
-        </div>
-      </div>
+          </tbody>
+        </table>
+      </TableScroll>
     </div>
   );
 }

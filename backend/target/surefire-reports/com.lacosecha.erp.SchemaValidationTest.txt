@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.lacosecha.erp.SchemaValidationTest
 -------------------------------------------------------------------------------
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.399 s -- in com.lacosecha.erp.SchemaValidationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.163 s -- in com.lacosecha.erp.SchemaValidationTest

@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Package, Pencil, Plus, Search, Trash2 } from 'lucide-react';
+import { Package, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { abastecimientoApi } from '../../services/abastecimientoApi';
 import type { Proveedor, ProveedorPayload } from '../../types/abastecimiento';
+import { TableSearch } from '../common/TableSearch';
+import { TableScroll } from '../common/TableScroll';
 import { ProductosProveedorModal } from './ProductosProveedorModal';
 
 const EMPTY_FORM: ProveedorPayload = {
@@ -103,15 +105,12 @@ export function ProveedoresTab({ onChanged }: Props) {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
-          <input
-            value={busqueda}
-            onChange={(e) => setBusqueda(e.target.value)}
-            placeholder="Buscar por NIT o razón social"
-            className="w-72 rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm"
-          />
-        </div>
+        <TableSearch
+          value={busqueda}
+          onChange={setBusqueda}
+          placeholder="Buscar por NIT o razón social"
+          loading={loading}
+        />
         {puedeEditar && (
           <button onClick={abrirCrear} className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
             <Plus className="h-4 w-4" /> Nuevo Proveedor
@@ -121,8 +120,7 @@ export function ProveedoresTab({ onChanged }: Props) {
 
       {error && <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</div>}
 
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="overflow-x-auto">
+      <TableScroll>
           <table className="min-w-full divide-y divide-slate-200 text-sm">
             <thead className="bg-slate-50 text-left text-xs font-semibold uppercase text-slate-600">
               <tr>
@@ -177,8 +175,7 @@ export function ProveedoresTab({ onChanged }: Props) {
               )}
             </tbody>
           </table>
-        </div>
-      </div>
+      </TableScroll>
 
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">

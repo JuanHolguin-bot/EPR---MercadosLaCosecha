@@ -62,9 +62,9 @@ export const inventarioApi = {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
-  listarMovimientos: (sucursalId?: number | null, inventarioSucursalId?: number | null) =>
+  listarMovimientos: (sucursalId?: number | null, inventarioSucursalId?: number | null, q?: string, limite?: number) =>
     apiRequest<MovimientoInventario[]>(
-      `/api/inventario/movimientos${buildQuery({ sucursalId, inventarioSucursalId })}`,
+      `/api/inventario/movimientos${buildQuery({ sucursalId, inventarioSucursalId, q, limite })}`,
     ),
   listarAlertas: (sucursalId?: number | null, categoriaId?: number | null, diasSinMovimiento = 30) =>
     apiRequest<AlertaInventario[]>(

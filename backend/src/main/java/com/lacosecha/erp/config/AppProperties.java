@@ -3,12 +3,15 @@ package com.lacosecha.erp.config;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
+
 @Component
 @ConfigurationProperties(prefix = "app")
 public class AppProperties {
 
     private Supabase supabase = new Supabase();
     private Security security = new Security();
+    private Ventas ventas = new Ventas();
 
     public Supabase getSupabase() {
         return supabase;
@@ -24,6 +27,14 @@ public class AppProperties {
 
     public void setSecurity(Security security) {
         this.security = security;
+    }
+
+    public Ventas getVentas() {
+        return ventas;
+    }
+
+    public void setVentas(Ventas ventas) {
+        this.ventas = ventas;
     }
 
     public static class Supabase {
@@ -100,6 +111,19 @@ public class AppProperties {
 
         public void setCorsAllowedOrigins(String corsAllowedOrigins) {
             this.corsAllowedOrigins = corsAllowedOrigins;
+        }
+    }
+
+    public static class Ventas {
+        /** Porcentaje de IVA aplicado a las ventas. Los precios de venta ya lo incluyen. */
+        private BigDecimal ivaPorcentaje = new BigDecimal("19.00");
+
+        public BigDecimal getIvaPorcentaje() {
+            return ivaPorcentaje;
+        }
+
+        public void setIvaPorcentaje(BigDecimal ivaPorcentaje) {
+            this.ivaPorcentaje = ivaPorcentaje;
         }
     }
 }

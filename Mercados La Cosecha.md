@@ -265,6 +265,23 @@ RF 5.6: El dashboard debe consultar directamente las entidades del modelo de dat
 
 **Módulo Chatbot empresarial** 
 
+Módulo Chatbot empresarial 
+
+RF-6.1 Interfaz Conversacional Integrada: El frontend en React debe incluir una ventana de chat accesible para los usuarios autenticados (JEFE_SUCURSAL, JEFE_COMPRAS, GERENCIA), enviando los mensajes vía POST al Webhook de producción de n8n
+
+RF-6.2 Procesamiento en Lenguaje Natural con Memoria de Contexto: El workflow de n8n debe procesar el mensaje entrante ($json.body.message) mediante un nodo AI Agent respaldado por Google Gemini Chat Model y un nodo de memoria (Simple Memory), conservando el contexto de preguntas previas en la misma sesión
+
+RF-6.3 Consulta de Datos Reales del Negocio (Tool Calling): El agente del chatbot debe contar con herramientas conectadas a la base de datos o al backend para responder preguntas operativas en tiempo real, tales como:
+Productos con mayor volumen de ventas.
+Productos con riesgo de agotamiento (stock_actual <= stock_minimo) por sucursal
+Comparativa de ventas entre sucursales (Centro, Laureles, Belén, Envigado)
+Proveedores con órdenes de compra pendientes o retrasadas
+
+RF-6.4 Manejo de Incertidumbre y Transparencia: Cuando el usuario realice una pregunta para la cual no existan datos suficientes en el sistema o esté fuera del alcance del ERP, el chatbot debe indicarlo explícitamente sin inventar cifras
+
+RF-6.5 Trazabilidad y Exportación del Flujo: El equipo debe exportar el flujo de trabajo de n8n en un archivo .json e incluirlo en el repositorio para garantizar su reproducibilidad
+
+
 **Módulo Agentes de IA integrados**
 
 **STACK TECNOLÓGICO**
@@ -273,5 +290,5 @@ Frontend: React
 Backend: Spring Boot  
 Base de Datos: SupaBase  
 Visualización Dashboards: Apache ECharts  
-Chatbot / IA: Aún no definido
+Chatbot / IA: n8n
 

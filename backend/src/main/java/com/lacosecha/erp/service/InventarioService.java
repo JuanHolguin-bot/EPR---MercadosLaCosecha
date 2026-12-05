@@ -20,6 +20,7 @@ import com.lacosecha.erp.repository.ProductoRepository;
 import com.lacosecha.erp.repository.SucursalRepository;
 import com.lacosecha.erp.repository.UsuarioRepository;
 import com.lacosecha.erp.security.CustomUserDetails;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,6 +35,9 @@ import java.util.List;
 @Service
 @Transactional
 public class InventarioService {
+
+    private static final int LIMITE_MOVIMIENTOS_DEFAULT = 500;
+    private static final int LIMITE_MOVIMIENTOS_MAX = 1000;
 
     private final InventarioSucursalRepository inventarioSucursalRepository;
     private final MovimientoInventarioRepository movimientoInventarioRepository;
@@ -148,23 +152,41 @@ public class InventarioService {
     }
 
     @Transactional(readOnly = true)
-    public List<MovimientoInventarioResponse> listarMovimientos(CustomUserDetails actor, Long sucursalIdFiltro, Long inventarioSucursalId) {
+    public List<MovimientoInventarioResponse> listarMovimientos(CustomUserDetails actor, Long sucursalIdFiltro,
+                                                                Long inventarioSucursalId, String q, Integer limite) {
+        Long sucursalEfectiva = null;
         if (inventarioSucursalId != null) {
             InventarioSucursal inv = inventarioSucursalRepository.findById(inventarioSucursalId)
                     .orElseThrow(() -> new ResourceNotFoundException("Inventario de sucursal no encontrado"));
             if (actor.getRol() == RolUsuario.JEFE_SUCURSAL && !inv.getSucursal().getId().equals(actor.getSucursalId())) {
                 throw new BusinessException("No puedes consultar movimientos de otra sucursal", HttpStatus.FORBIDDEN);
             }
-            return movimientoInventarioRepository.findByInventarioSucursalIdOrderByFechaHoraDesc(inventarioSucursalId)
-                    .stream().map(MovimientoInventarioResponse::fromEntity).toList();
+        } else {
+            sucursalEfectiva = resolverSucursalFiltro(actor, sucursalIdFiltro);
         }
 
-        Long sucursalEfectiva = resolverSucursalFiltro(actor, sucursalIdFiltro);
-        List<MovimientoInventario> movimientos = sucursalEfectiva != null
-                ? movimientoInventarioRepository.findByInventarioSucursalSucursalIdOrderByFechaHoraDesc(sucursalEfectiva)
-                : movimientoInventarioRepository.findAllByOrderByFechaHoraDesc();
+        return movimientoInventarioRepository.buscarHistorial(
+                        sucursalEfectiva,
+                        inventarioSucursalId,
+                        patronBusqueda(q),
+                        PageRequest.of(0, normalizarLimite(limite)))
+                .stream()
+                .map(MovimientoInventarioResponse::fromEntity)
+                .toList();
+    }
 
-        return movimientos.stream().map(MovimientoInventarioResponse::fromEntity).toList();
+    private int normalizarLimite(Integer limite) {
+        if (limite == null || limite <= 0) {
+            return LIMITE_MOVIMIENTOS_DEFAULT;
+        }
+        return Math.min(limite, LIMITE_MOVIMIENTOS_MAX);
+    }
+
+    private String patronBusqueda(String q) {
+        if (q == null || q.trim().isEmpty()) {
+            return "%";
+        }
+        return "%" + q.trim().toLowerCase() + "%";
     }
 
     @Transactional(readOnly = true)

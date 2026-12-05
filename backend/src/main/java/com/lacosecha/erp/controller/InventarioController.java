@@ -52,8 +52,10 @@ public class InventarioController {
     @PreAuthorize("hasAnyRole('JEFE_SUCURSAL', 'JEFE_COMPRAS', 'GERENCIA')")
     public List<MovimientoInventarioResponse> listarMovimientos(@AuthenticationPrincipal CustomUserDetails actor,
                                                                 @RequestParam(required = false) Long sucursalId,
-                                                                @RequestParam(required = false) Long inventarioSucursalId) {
-        return inventarioService.listarMovimientos(actor, sucursalId, inventarioSucursalId);
+                                                                @RequestParam(required = false) Long inventarioSucursalId,
+                                                                @RequestParam(required = false) String q,
+                                                                @RequestParam(required = false) Integer limite) {
+        return inventarioService.listarMovimientos(actor, sucursalId, inventarioSucursalId, q, limite);
     }
 
     @GetMapping("/alertas")

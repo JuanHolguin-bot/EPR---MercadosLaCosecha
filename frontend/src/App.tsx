@@ -5,8 +5,10 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { LoginPage } from './pages/LoginPage';
 import { InventarioPage } from './pages/InventarioPage';
 import { AbastecimientoPage } from './pages/AbastecimientoPage';
-import { PlaceholderPage } from './pages/PlaceholderPage';
+import { DashboardPage } from './pages/DashboardPage';
 import { UsuariosPage } from './pages/UsuariosPage';
+import { PosPage } from './pages/PosPage';
+import { VentasPage } from './pages/VentasPage';
 
 function HomeRedirect() {
   const { usuario } = useAuth();
@@ -35,17 +37,15 @@ export default function App() {
               <Route path="/" element={<HomeRedirect />} />
 
               <Route element={<ProtectedRoute allowedRoles={['GERENCIA', 'JEFE_COMPRAS']} />}>
-                <Route
-                  path="/dashboard"
-                  element={<PlaceholderPage title="Dashboard Analítico y KPIs" milestone="Hito 6" />}
-                />
+                <Route path="/dashboard" element={<DashboardPage />} />
               </Route>
 
               <Route element={<ProtectedRoute allowedRoles={['CAJERO']} />}>
-                <Route
-                  path="/pos"
-                  element={<PlaceholderPage title="Punto de Venta (POS)" milestone="Hito 5" />}
-                />
+                <Route path="/pos" element={<PosPage />} />
+              </Route>
+
+              <Route element={<ProtectedRoute allowedRoles={['JEFE_SUCURSAL', 'GERENCIA']} />}>
+                <Route path="/ventas" element={<VentasPage />} />
               </Route>
 
               <Route element={<ProtectedRoute allowedRoles={['JEFE_SUCURSAL', 'JEFE_COMPRAS', 'GERENCIA']} />}>
