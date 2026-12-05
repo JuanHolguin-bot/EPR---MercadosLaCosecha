@@ -12,6 +12,7 @@ public class AppProperties {
     private Supabase supabase = new Supabase();
     private Security security = new Security();
     private Ventas ventas = new Ventas();
+    private N8n n8n = new N8n();
 
     public Supabase getSupabase() {
         return supabase;
@@ -35,6 +36,14 @@ public class AppProperties {
 
     public void setVentas(Ventas ventas) {
         this.ventas = ventas;
+    }
+
+    public N8n getN8n() {
+        return n8n;
+    }
+
+    public void setN8n(N8n n8n) {
+        this.n8n = n8n;
     }
 
     public static class Supabase {
@@ -124,6 +133,36 @@ public class AppProperties {
 
         public void setIvaPorcentaje(BigDecimal ivaPorcentaje) {
             this.ivaPorcentaje = ivaPorcentaje;
+        }
+    }
+
+    public static class N8n {
+        private String webhookUrl = "";
+        private String publicBaseUrl = "";
+        private String toolSigningSecret = "";
+
+        public String getWebhookUrl() {
+            return webhookUrl;
+        }
+
+        public void setWebhookUrl(String webhookUrl) {
+            this.webhookUrl = webhookUrl;
+        }
+
+        public String getPublicBaseUrl() {
+            return publicBaseUrl;
+        }
+
+        public void setPublicBaseUrl(String publicBaseUrl) {
+            this.publicBaseUrl = publicBaseUrl;
+        }
+
+        public String getToolSigningSecret() {
+            return toolSigningSecret;
+        }
+
+        public void setToolSigningSecret(String toolSigningSecret) {
+            this.toolSigningSecret = toolSigningSecret;
         }
     }
 }
