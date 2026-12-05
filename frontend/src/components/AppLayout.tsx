@@ -9,6 +9,7 @@ import {
   Truck,
   Users,
 } from 'lucide-react';
+import { ChatbotWidget } from './ChatbotWidget';
 import { useAuth } from '../context/AuthContext';
 import type { RolUsuario } from '../types/auth';
 
@@ -27,6 +28,8 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/abastecimiento', label: 'Proveedores y Compras', roles: ['JEFE_COMPRAS', 'JEFE_SUCURSAL', 'GERENCIA'], icon: Truck },
   { to: '/usuarios', label: 'Usuarios', roles: ['GERENCIA', 'JEFE_SUCURSAL'], icon: Users },
 ];
+
+const CHAT_ROLES: RolUsuario[] = ['JEFE_SUCURSAL', 'JEFE_COMPRAS', 'GERENCIA'];
 
 export function AppLayout() {
   const { usuario, logout } = useAuth();
@@ -89,6 +92,7 @@ export function AppLayout() {
       <main className="flex-1 p-6">
         <Outlet />
       </main>
+      {CHAT_ROLES.includes(usuario.rol) && <ChatbotWidget />}
     </div>
   );
 }

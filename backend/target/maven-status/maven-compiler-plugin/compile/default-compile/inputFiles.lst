@@ -3,6 +3,8 @@ C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\controller\AnaliticaController.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\controller\AuthController.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\controller\CategoriaController.java
+C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\controller\ChatbotController.java
+C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\controller\ChatbotToolsController.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\controller\ClienteController.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\controller\InventarioController.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\controller\OrdenCompraController.java
@@ -31,6 +33,13 @@ C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\analitica\KpiProveedoresResponse.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\analitica\KpiTicketPromedioResponse.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\analitica\KpiVentasResponse.java
+C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\chatbot\ChatbotMessageRequest.java
+C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\chatbot\ChatbotMessageResponse.java
+C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\chatbot\ChatbotPendingOrderResponse.java
+C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\chatbot\ChatbotSalesByBranchResponse.java
+C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\chatbot\ChatbotStockRiskResponse.java
+C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\chatbot\ChatbotToolContext.java
+C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\chatbot\ChatbotTopProductResponse.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\CrearUsuarioRequest.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\inventario\AjusteInventarioRequest.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\dto\inventario\AlertaInventarioResponse.java
@@ -89,6 +98,7 @@ C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\model\enums\TipoMovimientoInventario.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\AnaliticaQueryRepository.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\CategoriaRepository.java
+C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\ChatbotQueryRepository.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\ClienteRepository.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\DetalleOrdenCompraRepository.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\DetalleTrasladoRepository.java
@@ -105,6 +115,7 @@ C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\TrasladoSucursalRepository.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\UsuarioRepository.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\repository\VentaRepository.java
+C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\security\ChatbotToolTokenService.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\security\CustomUserDetails.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\security\JwtAuthenticationFilter.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\security\JwtService.java
@@ -120,6 +131,9 @@ C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\service\AnaliticaService.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\service\AuthService.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\service\CatalogoService.java
+C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\service\ChatbotService.java
+C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\service\ChatbotToolAccessService.java
+C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\service\ChatbotToolService.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\service\ClienteService.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\service\InventarioService.java
 C:\Users\Juan Holguin\OneDrive\UdeA\Fundamentos\EPR---MercadosLaCosecha\backend\src\main\java\com\lacosecha\erp\service\OrdenCompraCalculos.java

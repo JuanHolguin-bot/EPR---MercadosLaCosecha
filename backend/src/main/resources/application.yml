@@ -39,6 +39,10 @@ app:
   ventas:
     # Los precios de venta ya incluyen IVA; este porcentaje se desglosa en cada factura.
     iva-porcentaje: ${APP_IVA_PORCENTAJE:19.00}
+  n8n:
+    webhook-url: ${APP_N8N_WEBHOOK_URL:}
+    public-base-url: ${APP_PUBLIC_BASE_URL:}
+    tool-signing-secret: ${APP_N8N_TOOL_SIGNING_SECRET:}
   seed:
     demo:
       # Activa el seed de datos de demostración al arrancar. Desactivado por defecto.

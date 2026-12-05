@@ -19,7 +19,7 @@
 - **Base de Datos:** Supabase (PostgreSQL) con Flyway y `spring.jpa.hibernate.ddl-auto: validate`
 - **Autenticación:** Supabase Auth (a integrar en Hito 2 manteniendo la entidad `Usuario` del `.puml`)
 - **Frontend:** React + Vite + TypeScript + Apache ECharts (en `frontend/`, por inicializar en Hito 2)
-- **Módulos IA / Chatbot:** *Pendientes de definición* (sin requisitos funcionales ni tecnología definida)
+- **Chatbot empresarial:** n8n con webhook existente, integrado desde React a través de un proxy autenticado Spring Boot. URL configurada localmente por `APP_N8N_WEBHOOK_URL`; no guardar el endpoint de producción en el código.
 - **Regla de modelado:** [Entidad_Relacion.puml](Entidad_Relacion.puml) es la fuente de verdad estricta para nombres de tablas, columnas, enums y relaciones (ej. `Venta.sesion_caja_id`, `cliente_id`, `usuario_cajero_id`, `TrasladoSucursal`).
 
 ### Notas del Entorno de Desarrollo
@@ -29,16 +29,17 @@
 - **Flyway:** `application.yml` tiene `baseline-on-migrate: true` con `baseline-version: 2` porque el esquema inicial de Supabase se creó antes de incorporar Flyway (17 tablas + 4 sucursales sin historial). En bases vacías las migraciones V1/V2 se aplican normal.
 - **Usuarios de prueba:** `scripts/crear-usuarios-prueba.ps1` crea vía API un usuario por rol (`gerencia`, `jefe_compras`, `jefe_sucursal`, `cajero`) con contraseña `password123` usando `admin` / `admin123`.
 - **Seed de demostración:** `scripts/seed-demo.ps1` carga `.env` y ejecuta el seed (`APP_SEED_DEMO_ENABLED=true`) con ~14.000 ventas en 365 días; requiere usuarios demo ya creados y aborta si hay ventas salvo que se use `-Reset` (pide confirmación `RESET`). No crea usuarios ni sucursales.
+- **Chatbot n8n:** `scripts/start-backend.ps1` también carga `APP_N8N_WEBHOOK_URL` desde `.env`. No se guarda historial del chat en la base de datos ni en el navegador; configurar el webhook solo en el entorno local/de despliegue.
 
 ---
 
 ## 2. Estado Actual
 
-- **Hito actual:** **Hito 6 completado** (Dashboard Analítico y KPIs — RF-5.1 a RF-5.6) con seed de demostración.
-- **Siguiente hito:** **Hito 7** (Chatbot Empresarial y Agentes de IA — pendiente de definición).
+- **Hito actual:** **Hito 7 en implementación** (Chatbot empresarial — RF-6.1 a RF-6.5).
+- **Estado del Hito 7:** cliente React, proxy Spring y herramientas ERP de solo lectura protegidas con token firmado implementados; pendientes el cableado/ajuste del workflow n8n, la validación con el webhook real y el despliegue de una URL pública del backend.
 - **Estado de pruebas:**
-  - Backend: `mvn test` pasa (`SchemaValidationTest` + `AuthAndUsuarioIntegrationTest` + `InventarioYTrasladosIntegrationTest` + `OrdenCompraCalculosTest` + `AbastecimientoIntegrationTest` + `VentaCalculosTest` + `PosIntegrationTest` + `AnaliticaCalculosTest` + `AnaliticaIntegrationTest` — 40 tests, 0 fallos).
-  - Frontend: `npm run build` (`tsc -b && vite build`) compila sin errores.
+  - Backend: `mvn clean test` pasa (49 tests, 0 fallos), incluidas 8 pruebas de chatbot; el webhook externo se simula y no se invoca desde pruebas.
+  - Frontend: `npm run build` (`tsc -b && vite build`) compila sin errores con el widget de chat.
 
 ---
 
@@ -144,6 +145,20 @@
   - `types/analitica.ts`, `services/analiticaApi.ts` y `pages/DashboardPage.tsx` con presets Hoy/7 días/Mes actual/Rango personalizado, filtros de sucursal, categoría e inactividad, tarjetas KPI, gráficos ECharts (barras, línea, donut, barras agrupadas y horizontales) y exportación CSV (UTF-8 BOM, separador `;`).
   - Ruta `/dashboard` reemplaza el placeholder para `GERENCIA` y `JEFE_COMPRAS`.
 
+### Hito 7 — Chatbot Empresarial con n8n (En implementación)
+- **Backend (`backend/`):**
+  - `POST /api/chatbot/mensajes` requiere autenticación y restringe acceso a `JEFE_SUCURSAL`, `JEFE_COMPRAS` y `GERENCIA`.
+  - `ChatbotService` reenvía `message`, sesión aislada por usuario, rol y sucursal al webhook configurado en `APP_N8N_WEBHOOK_URL`; aplica timeouts y transforma fallos/respuestas inesperadas en errores explícitos.
+  - El contrato de respuesta acepta texto JSON directo o los campos `output`, `response` y `message`.
+  - Herramientas HTTP GET de solo lectura en `/api/chatbot/tools/`: productos más vendidos, riesgo de stock, ventas por sucursal y órdenes pendientes. Validan un token HMAC de alcance `chatbot:read`, con expiración de 5 minutos; el backend aplica el alcance de sucursal del usuario.
+- **Frontend (`frontend/`):**
+  - Widget conversacional visible solo a los roles permitidos; usa el token ERP y mantiene mensajes únicamente en memoria mientras la página está abierta.
+  - Se puede iniciar una conversación nueva para cambiar la clave de memoria del agente.
+- **Límites y pendientes:**
+  - El chat está diseñado para consultas y no añade acciones de escritura al ERP.
+  - El export n8n compartido usa `webhookUrl` como clave de memoria en vez de `body.sessionId` y el agente no tiene conectadas herramientas; aún falta agregar el workflow depurado sin credenciales al proyecto, corregir la memoria y conectar las consultas de solo lectura para cumplir RF-6.5.
+  - La validación end-to-end con n8n queda pendiente hasta desplegar el backend y configurar su URL pública en `APP_PUBLIC_BASE_URL`.
+
 ---
 
 ## 4. Qué falta (Roadmap Pendiente)
@@ -165,5 +180,6 @@
   - Endpoints analíticos con filtros (fechas, sucursal/consolidado, categoría).
   - Visualización en React + Apache ECharts y exportación de reportes (CSV en frontend).
   - Seed determinista de demostración (`scripts/seed-demo.ps1`) para poblar KPIs.
-- [ ] **Hito 7 — Chatbot Empresarial y Agentes de IA Integrados (No definido):**
-  - Bloqueado hasta que se definan requisitos funcionales, comportamiento y proveedor de IA.
+- [ ] **Hito 7 — Chatbot Empresarial y Agentes de IA Integrados (RF-6.1 a RF-6.5):**
+  - Integración del widget y proxy autenticado implementados; pendientes validar con el webhook real y agregar el workflow n8n exportado sin credenciales.
+  - El workflow debe mantener memoria por sesión, responder solo con datos disponibles y limitar sus herramientas a consultas autorizadas por rol/sucursal.
