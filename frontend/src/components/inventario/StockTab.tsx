@@ -9,11 +9,17 @@ import type {
   MovimientoInventario,
   Producto,
 } from '../../types/inventario';
+import { TableSearch } from '../common/TableSearch';
+import { TableScroll } from '../common/TableScroll';
+import { useDebouncedValue, useTableSearch } from '../../hooks/useTableSearch';
 
 interface Props {
   sucursales: Sucursal[];
   categorias: Categoria[];
 }
+
+const textoInventario = (inv: InventarioSucursal) =>
+  `${inv.sucursalNombre} ${inv.productoNombre} ${inv.categoriaNombre} ${inv.unidadMedida}`;
 
 export function StockTab({ sucursales, categorias }: Props) {
   const { usuario } = useAuth();
@@ -29,6 +35,9 @@ export function StockTab({ sucursales, categorias }: Props) {
   const [productos, setProductos] = useState<Producto[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [busquedaMov, setBusquedaMov] = useState('');
+  const [busquedaMovDebounced] = useDebouncedValue(busquedaMov, 250);
+  const busquedaInventario = useTableSearch(inventarios, textoInventario);
 
   // Modal configurar parámetros
   const [showParamModal, setShowParamModal] = useState(false);
@@ -57,11 +66,11 @@ export function StockTab({ sucursales, categorias }: Props) {
       const cat = categoriaFiltro ? Number(categoriaFiltro) : null;
       const [invData, movData, prodData] = await Promise.all([
         inventarioApi.listarInventario(suc, cat),
-        inventarioApi.listarMovimientos(suc, null),
+        inventarioApi.listarMovimientos(suc, null, busquedaMovDebounced || undefined),
         inventarioApi.listarProductos(),
       ]);
       setInventarios(invData);
-      setMovimientos(movData.slice(0, 20));
+      setMovimientos(movData);
       setProductos(prodData);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Error cargando inventario');
@@ -72,7 +81,8 @@ export function StockTab({ sucursales, categorias }: Props) {
 
   useEffect(() => {
     void cargar();
-  }, [sucursalFiltro, categoriaFiltro]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sucursalFiltro, categoriaFiltro, busquedaMovDebounced]);
 
   const abrirParamModal = (inv?: InventarioSucursal) => {
     if (inv) {
@@ -179,6 +189,14 @@ export function StockTab({ sucursales, categorias }: Props) {
               <option key={c.id} value={c.id}>{c.nombre}</option>
             ))}
           </select>
+          <TableSearch
+            value={busquedaInventario.query}
+            onChange={busquedaInventario.setQuery}
+            placeholder="Producto, sucursal o categoría"
+            filtered={busquedaInventario.filtered.length}
+            total={busquedaInventario.total}
+            loading={loading}
+          />
         </div>
 
         {!esGerencia && (
@@ -199,28 +217,27 @@ export function StockTab({ sucursales, categorias }: Props) {
         </div>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-slate-200 text-sm">
-            <thead className="bg-slate-50 text-left text-xs font-semibold uppercase text-slate-600">
-              <tr>
-                <th className="px-4 py-3">Sucursal</th>
-                <th className="px-4 py-3">Producto</th>
-                <th className="px-4 py-3">Categoría</th>
-                <th className="px-4 py-3 text-right">Stock Actual</th>
-                <th className="px-4 py-3 text-right">Mín / Máx</th>
-                <th className="px-4 py-3 text-right">Costo Prom.</th>
-                <th className="px-4 py-3">Estado</th>
-                {!esGerencia && <th className="px-4 py-3 text-right">Acciones</th>}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {loading ? (
-                <tr><td colSpan={8} className="px-4 py-8 text-center text-slate-500">Cargando inventario...</td></tr>
-              ) : inventarios.length === 0 ? (
-                <tr><td colSpan={8} className="px-4 py-8 text-center text-slate-500">No hay registros de inventario para los filtros seleccionados.</td></tr>
-              ) : (
-                inventarios.map((inv) => (
+      <TableScroll>
+        <table className="min-w-full divide-y divide-slate-200 text-sm">
+          <thead className="bg-slate-50 text-left text-xs font-semibold uppercase text-slate-600">
+            <tr>
+              <th className="px-4 py-3">Sucursal</th>
+              <th className="px-4 py-3">Producto</th>
+              <th className="px-4 py-3">Categoría</th>
+              <th className="px-4 py-3 text-right">Stock Actual</th>
+              <th className="px-4 py-3 text-right">Mín / Máx</th>
+              <th className="px-4 py-3 text-right">Costo Prom.</th>
+              <th className="px-4 py-3">Estado</th>
+              {!esGerencia && <th className="px-4 py-3 text-right">Acciones</th>}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {loading ? (
+              <tr><td colSpan={8} className="px-4 py-8 text-center text-slate-500">Cargando inventario...</td></tr>
+            ) : busquedaInventario.filtered.length === 0 ? (
+              <tr><td colSpan={8} className="px-4 py-8 text-center text-slate-500">No hay registros de inventario para los filtros seleccionados.</td></tr>
+            ) : (
+              busquedaInventario.filtered.map((inv) => (
                   <tr key={inv.id} className="hover:bg-slate-50">
                     <td className="px-4 py-3 font-medium text-slate-800">{inv.sucursalNombre}</td>
                     <td className="px-4 py-3">
@@ -263,18 +280,25 @@ export function StockTab({ sucursales, categorias }: Props) {
                   </tr>
                 ))
               )}
-            </tbody>
-          </table>
-        </div>
-      </div>
+          </tbody>
+        </table>
+      </TableScroll>
 
       {/* Historial inmutable de movimientos */}
       <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-        <div className="mb-3 flex items-center gap-2">
-          <History className="h-4 w-4 text-slate-600" />
-          <h3 className="text-sm font-semibold text-slate-800">Últimos Movimientos de Inventario (Inmutables)</h3>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <History className="h-4 w-4 text-slate-600" />
+            <h3 className="text-sm font-semibold text-slate-800">Historial de Movimientos de Inventario (Inmutables)</h3>
+          </div>
+          <TableSearch
+            value={busquedaMov}
+            onChange={setBusquedaMov}
+            placeholder="Producto, sucursal, usuario o motivo"
+            loading={loading}
+          />
         </div>
-        <div className="overflow-x-auto">
+        <TableScroll maxHeightClassName="max-h-[26rem]" bordered={false}>
           <table className="min-w-full divide-y divide-slate-200 text-xs">
             <thead className="bg-slate-50 text-left font-semibold uppercase text-slate-500">
               <tr>
@@ -307,7 +331,7 @@ export function StockTab({ sucursales, categorias }: Props) {
               )}
             </tbody>
           </table>
-        </div>
+        </TableScroll>
       </div>
 
       {/* Modal Configurar Parámetros */}

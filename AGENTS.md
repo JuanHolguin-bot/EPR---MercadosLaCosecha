@@ -28,15 +28,16 @@
 - **Backend local:** Spring Boot no lee `.env` automáticamente. Usar `scripts/start-backend.ps1` (carga `.env` y ejecuta `mvn spring-boot:run`); el frontend se levanta con `scripts/start-frontend.ps1`. El host directo `db.<ref>.supabase.co` es solo IPv6 y no conecta desde esta red; el `.env` usa el pooler `aws-0-us-west-2.pooler.supabase.com` con usuario `postgres.<ref>`.
 - **Flyway:** `application.yml` tiene `baseline-on-migrate: true` con `baseline-version: 2` porque el esquema inicial de Supabase se creó antes de incorporar Flyway (17 tablas + 4 sucursales sin historial). En bases vacías las migraciones V1/V2 se aplican normal.
 - **Usuarios de prueba:** `scripts/crear-usuarios-prueba.ps1` crea vía API un usuario por rol (`gerencia`, `jefe_compras`, `jefe_sucursal`, `cajero`) con contraseña `password123` usando `admin` / `admin123`.
+- **Seed de demostración:** `scripts/seed-demo.ps1` carga `.env` y ejecuta el seed (`APP_SEED_DEMO_ENABLED=true`) con ~14.000 ventas en 365 días; requiere usuarios demo ya creados y aborta si hay ventas salvo que se use `-Reset` (pide confirmación `RESET`). No crea usuarios ni sucursales.
 
 ---
 
 ## 2. Estado Actual
 
-- **Hito actual:** **Hito 4 completado** (Proveedores y Abastecimiento — RF-4.1 a RF-4.5).
-- **Siguiente hito:** **Hito 5** (Ventas y POS — RF-3.1 a RF-3.4).
+- **Hito actual:** **Hito 6 completado** (Dashboard Analítico y KPIs — RF-5.1 a RF-5.6) con seed de demostración.
+- **Siguiente hito:** **Hito 7** (Chatbot Empresarial y Agentes de IA — pendiente de definición).
 - **Estado de pruebas:**
-  - Backend: `mvn test` pasa (`SchemaValidationTest` + `AuthAndUsuarioIntegrationTest` + `InventarioYTrasladosIntegrationTest` + `OrdenCompraCalculosTest` + `AbastecimientoIntegrationTest` — 15 tests, 0 fallos).
+  - Backend: `mvn test` pasa (`SchemaValidationTest` + `AuthAndUsuarioIntegrationTest` + `InventarioYTrasladosIntegrationTest` + `OrdenCompraCalculosTest` + `AbastecimientoIntegrationTest` + `VentaCalculosTest` + `PosIntegrationTest` + `AnaliticaCalculosTest` + `AnaliticaIntegrationTest` — 40 tests, 0 fallos).
   - Frontend: `npm run build` (`tsc -b && vite build`) compila sin errores.
 
 ---
@@ -102,6 +103,47 @@
 - **Frontend (`frontend/`):**
   - `types/abastecimiento.ts`, `services/abastecimientoApi.ts`, `pages/AbastecimientoPage.tsx` y componentes `ProveedoresTab`, `ProductosProveedorModal`, `OrdenesCompraTab`, `OrdenCompraModal`, `RecibirOrdenModal`; ruta `/abastecimiento` habilitada para `JEFE_COMPRAS`, `JEFE_SUCURSAL` y `GERENCIA`.
 
+### Hito 5 — Ventas y POS (Completado)
+- **Configuración de IVA (`backend/`):**
+  - `AppProperties.Ventas` + `app.ventas.iva-porcentaje` (`APP_IVA_PORCENTAJE`, default `19.00`).
+  - Los precios de vitrina ya incluyen IVA; en cada línea se desglosa `base = total / (1 + pct/100)` con redondeo `HALF_UP` a 2 decimales y se persiste `DetalleVenta.porcentajeImpuesto`.
+- **Sesiones de caja (`backend/`):**
+  - `SesionCajaController` (`/api/sesiones-caja`, `/actual`, `/{id}`, `/{id}/cerrar`), `SesionCajaService`, DTOs `AbrirSesionCajaRequest`, `CerrarSesionCajaRequest`, `SesionCajaResponse`.
+  - Una sesión abierta por cajero y una por `(sucursal, numeroCaja)`. Cierre calcula `efectivoSistema` (monto inicial + pagos `EFECTIVO`), `digitalSistema` (otros métodos), `efectivoDeclarado` y `diferencia`; solo el cajero dueño cierra.
+- **POS y facturación (`backend/`):**
+  - `PosController` (`/api/pos/productos?q=`), `VentaController` (`/api/ventas`, `/{id}`), `ClienteController` (`/api/clientes`), servicios `VentaService`, `ClienteService` y cálculos puros `VentaCalculos`.
+  - Consecutivo `FAC-{sucursalId:02d}-{secuencial:06d}` por sucursal, con bloqueo nativo `SELECT ... FOR UPDATE` sobre `Sucursal` (compatible H2/PostgreSQL) y bloqueo de `InventarioSucursal` para evitar sobreventa.
+  - Solo un pago por venta; `Pago.monto = Venta.total` y `EstadoPago.APROBADO` fijados por el servidor. `DetalleVenta.subtotal` = total con IVA; `Venta.subtotal`/`totalImpuestos`/`total` se agregan por línea.
+  - La venta descuenta stock, actualiza `fechaUltimaVenta`, registra `MovimientoInventario` tipo `SALIDA_VENTA` y asigna `Cliente.fechaPrimerVenta` en la primera compra. Stock insuficiente rechaza toda la venta.
+  - RBAC: `CAJERO` abre/cierra caja y vende; `JEFE_SUCURSAL` y `GERENCIA` consultan ventas y sesiones (jefe solo su sede, gerencia consolidado).
+- **Pruebas:**
+  - `VentaCalculosTest` (7 unitarias: IVA, consecutivo, cuadre) y `PosIntegrationTest` (7 de integración: caja, factura, consecutivos por sede, rechazos, cuadre, pago digital/cliente y RBAC).
+- **Frontend (`frontend/`):**
+  - `types/ventas.ts`, `services/ventasApi.ts`, `pages/PosPage.tsx`, `pages/VentasPage.tsx` y componentes `pos/AperturaCaja`, `pos/ProductoBuscador`, `pos/CarritoVenta`, `pos/ClienteSelector`, `pos/CierreCajaModal`, `pos/TicketVentaModal`, `ventas/VentasTab`, `ventas/SesionesTab`, `ventas/VentaDetalleModal`.
+  - Rutas `/pos` (CAJERO) y `/ventas` (JEFE_SUCURSAL, GERENCIA); menú lateral actualizado con "Ventas y Caja".
+
+### Hito 6 — Dashboard Analítico y KPIs + Seed de Demostración (Completado)
+- **Índices analíticos (`backend/`):**
+  - `V3__indices_analitica.sql` con índices para `detalle_venta`, `pago`, `producto(categoria_id)`, `orden_compra` y `detalle_orden_compra`.
+- **Backend analítico (`backend/`):**
+  - `AnaliticaController` (`GET /api/analitica/dashboard`) restringido a `GERENCIA` y `JEFE_COMPRAS`.
+  - `AnaliticaService`, `AnaliticaCalculos` (cálculos puros) y `AnaliticaQueryRepository` (JDBC con SQL compatible PostgreSQL/H2).
+  - DTOs en `dto/analitica/`: `AnaliticaFiltros`, `DashboardResponse`, `KpiVentasResponse`, `KpiTicketPromedioResponse`, `KpiAgotamientoResponse`, `KpiBajaRotacionResponse`, `KpiMargenResponse`, `KpiProveedoresResponse`.
+  - Filtros globales: `desde`, `hasta`, `sucursalId`, `categoriaId`, `proveedorId`, `diasInactividad`; fechas inclusivas, rango máximo 730 días, por defecto mes actual.
+  - **KPI 1:** ventas totales (base sin IVA) y facturas por sucursal. **KPI 2:** ticket promedio global y tendencia diaria. **KPI 3:** % de filas de inventario con `stock_actual <= stock_minimo`, alerta ROJO/AMARILLO/VERDE y Top 10. **KPI 4:** capital inmovilizado (`stock_actual * costo_promedio`) para productos sin venta en N días, por categoría. **KPI 5:** margen bruto sobre ventas sin IVA usando el `costo_promedio` actual. **KPI 6:** OTIF estricto (`RECIBIDA_COMPLETA` + `fecha_entrega_real <= fecha_entrega_estimada`) sobre completas y parciales recibidas.
+- **Pruebas:**
+  - `AnaliticaCalculosTest` (7 unitarias) y `AnaliticaIntegrationTest` (4 de integración: 6 KPIs, filtros sucursal/categoría, RBAC y rango inválido).
+- **Seed de demostración (`backend/`, `scripts/`):**
+  - `seed/DemoSeedProperties`, `DemoSeedGenerator` (determinista con semilla), `DemoSeedWriter` (inserciones por lotes), `DemoSeedService` (reset, guardas y reinicio de secuencias) y `DemoSeedRunner` condicionado a `app.seed.demo.enabled`.
+  - Configuración en `application.yml` bajo `app.seed.demo.*` / variables `APP_SEED_DEMO_*`.
+  - `scripts/seed-demo.ps1`: carga `.env`, pide confirmación para `-Reset`, ejecuta el seed y termina la app.
+  - Volumen por defecto: 365 días, ~14.000 ventas, 140 productos, 55 proveedores, 180 clientes; configurable por variables/parámetros. El seed **no** crea ni modifica usuarios ni sucursales (requiere `scripts/crear-usuarios-prueba.ps1`).
+  - Los costos del seed se calculan sobre la base sin IVA (`precio / 1.19 * (1 - margen)`), de modo que el KPI de margen bruto sea realista (~18%–34% según categoría).
+- **Frontend (`frontend/`):**
+  - Dependencia `echarts` y wrapper modular `components/dashboard/EChart.tsx`, `KpiCard.tsx`.
+  - `types/analitica.ts`, `services/analiticaApi.ts` y `pages/DashboardPage.tsx` con presets Hoy/7 días/Mes actual/Rango personalizado, filtros de sucursal, categoría e inactividad, tarjetas KPI, gráficos ECharts (barras, línea, donut, barras agrupadas y horizontales) y exportación CSV (UTF-8 BOM, separador `;`).
+  - Ruta `/dashboard` reemplaza el placeholder para `GERENCIA` y `JEFE_COMPRAS`.
+
 ---
 
 ## 4. Qué falta (Roadmap Pendiente)
@@ -116,11 +158,12 @@
   - CRUD de `Proveedor` y `ProductoProveedor`.
   - Ciclo de `OrdenCompra` (`BORRADOR`, `ENVIADA`, `RECIBIDA_PARCIAL`, `RECIBIDA_COMPLETA`, `RETRASADA`, `CANCELADA`).
   - Recepción en sucursal con actualización de stock, `ENTRADA_COMPRA` y recálculo de `costo_promedio` ponderado.
-- [ ] **Hito 5 — Ventas y POS (RF-3.1 a RF-3.4):**
+- [x] **Hito 5 — Ventas y POS (RF-3.1 a RF-3.4):**
   - Apertura/cierre de `SesionCaja` con cuadre automático (`efectivo_sistema`, `digital_sistema`, `efectivo_declarado`).
   - Interfaz POS ágil en React, consecutivo `numero_factura` por sucursal, registro de `Pago`, descuento de stock y `SALIDA_VENTA`.
-- [ ] **Hito 6 — Dashboard Analítico y 6 KPIs (RF-5.1 a RF-5.6):**
+- [x] **Hito 6 — Dashboard Analítico y 6 KPIs (RF-5.1 a RF-5.6):**
   - Endpoints analíticos con filtros (fechas, sucursal/consolidado, categoría).
-  - Visualización en React + Apache ECharts y exportación de reportes.
+  - Visualización en React + Apache ECharts y exportación de reportes (CSV en frontend).
+  - Seed determinista de demostración (`scripts/seed-demo.ps1`) para poblar KPIs.
 - [ ] **Hito 7 — Chatbot Empresarial y Agentes de IA Integrados (No definido):**
   - Bloqueado hasta que se definan requisitos funcionales, comportamiento y proveedor de IA.

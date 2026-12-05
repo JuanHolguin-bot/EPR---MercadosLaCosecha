@@ -36,3 +36,20 @@ app:
   security:
     jwt-expiration-ms: ${JWT_EXPIRATION_MS:28800000}
     cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  ventas:
+    # Los precios de venta ya incluyen IVA; este porcentaje se desglosa en cada factura.
+    iva-porcentaje: ${APP_IVA_PORCENTAJE:19.00}
+  seed:
+    demo:
+      # Activa el seed de datos de demostración al arrancar. Desactivado por defecto.
+      enabled: ${APP_SEED_DEMO_ENABLED:false}
+      # Borra los datos transaccionales antes de regenerar. Requiere confirmación del script.
+      reset: ${APP_SEED_DEMO_RESET:false}
+      # Termina la aplicación al terminar el seed (modo script).
+      exit-after-run: ${APP_SEED_DEMO_EXIT:false}
+      random-seed: ${APP_SEED_DEMO_RANDOM_SEED:20260401}
+      dias: ${APP_SEED_DEMO_DIAS:365}
+      ventas: ${APP_SEED_DEMO_VENTAS:14000}
+      productos: ${APP_SEED_DEMO_PRODUCTOS:140}
+      proveedores: ${APP_SEED_DEMO_PROVEEDORES:55}
+      clientes: ${APP_SEED_DEMO_CLIENTES:180}

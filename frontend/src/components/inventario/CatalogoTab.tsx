@@ -3,6 +3,8 @@ import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { inventarioApi } from '../../services/inventarioApi';
 import type { Categoria, Producto } from '../../types/inventario';
+import { TableSearch } from '../common/TableSearch';
+import { TableScroll } from '../common/TableScroll';
 
 interface Props {
   categorias: Categoria[];
@@ -125,12 +127,11 @@ export function CatalogoTab({ categorias, onCategoriasChanged }: Props) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
-          <input
-            type="text"
-            placeholder="Buscar producto..."
+          <TableSearch
             value={busqueda}
-            onChange={(e) => setBusqueda(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+            onChange={setBusqueda}
+            placeholder="Buscar producto…"
+            loading={loading}
           />
           <select value={catFiltro} onChange={(e) => setCatFiltro(e.target.value)} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
             <option value="">Todas las categorías</option>
@@ -154,8 +155,7 @@ export function CatalogoTab({ categorias, onCategoriasChanged }: Props) {
 
       {error && <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</div>}
 
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="overflow-x-auto">
+      <TableScroll>
           <table className="min-w-full divide-y divide-slate-200 text-sm">
             <thead className="bg-slate-50 text-left text-xs font-semibold uppercase text-slate-600">
               <tr>
@@ -200,8 +200,7 @@ export function CatalogoTab({ categorias, onCategoriasChanged }: Props) {
               )}
             </tbody>
           </table>
-        </div>
-      </div>
+      </TableScroll>
 
       {showCatModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
